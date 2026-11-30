@@ -1,12 +1,19 @@
 """P3 data-quality checks as code. Run: python3 src/checks.py
 Exits non-zero if any check fails. All checks must pass before delivery.
+Requires data/model.db — run `python3 src/build_model.py` first on a
+fresh clone (the .db is generated, not bundled in the repo).
 """
 import sqlite3
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-con = sqlite3.connect(ROOT / "data" / "model.db")
+DB = ROOT / "data" / "model.db"
+if not DB.exists():
+    print("data/model.db not found — run `python3 src/build_model.py` "
+          "first (the .db is generated, not bundled).")
+    sys.exit(1)
+con = sqlite3.connect(DB)
 fails = []
 
 

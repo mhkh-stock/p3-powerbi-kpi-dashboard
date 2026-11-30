@@ -6,8 +6,11 @@ time after rebuilding the model: same data -> same charts.
 
 Usage: python3 src/make_previews.py   (run from the project folder)
 Requires: matplotlib (see requirements.txt). Stdlib sqlite3 otherwise.
+Needs data/model.db — run `python3 src/build_model.py` first on a
+fresh clone (the .db is generated, not bundled in the repo).
 """
 import sqlite3
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -15,10 +18,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "data" / "model.db"
+if not DB.exists():
+    print("data/model.db not found — run `python3 src/build_model.py` "
+          "first (the .db is generated, not bundled).")
+    sys.exit(1)
 OUT = ROOT / "dashboard" / "previews"
 OUT.mkdir(parents=True, exist_ok=True)
 
-con = sqlite3.connect(ROOT / "data" / "model.db")
+con = sqlite3.connect(DB)
 
 # Monthly trend (Jan -> Jun, in month order).
 months, sales = zip(*con.execute(

@@ -58,6 +58,8 @@ Sales MoM Growth % as-is — no extra column needed.
 
 `dashboard/previews/*.png` are matplotlib renders of the same data,
 made so this repo shows the charts without Power BI — regenerate them
-any time with `python3 src/make_previews.py` (reads `data/model.db`). They are labelled
+any time with `python3 src/make_previews.py` (reads `data/model.db`;
+on a fresh clone run `python3 src/build_model.py` first — the `.db`
+is generated, not bundled). They are labelled
 as renders in the README and are **not** presented as Power BI
 screenshots. The real screenshots come from the `.pbix` built above.
